@@ -5,9 +5,12 @@ Uses parametric models for 10-100ms latency with better accuracy.
 Ideal for clinical training applications.
 """
 
-from typing import Dict, List
+from typing import TYPE_CHECKING, Dict, List
 import numpy as np
 from src.layers.base import BaseLayer
+
+if TYPE_CHECKING:
+    from src.arrhythmias.config import ArrhythmiaConfig
 
 
 class IntermediateLayer(BaseLayer):

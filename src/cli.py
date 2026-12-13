@@ -9,7 +9,7 @@ Usage:
 
 import argparse
 import sys
-from typing import Optional
+from typing import Any, Dict, List, Optional
 
 
 def create_parser() -> argparse.ArgumentParser:
@@ -149,7 +149,7 @@ def cmd_list(args) -> int:
     print("=" * 60)
     
     # Group by category
-    categories = {
+    categories: Dict[str, List[Any]] = {
         'supraventricular': [],
         'ventricular': [],
         'special': [],

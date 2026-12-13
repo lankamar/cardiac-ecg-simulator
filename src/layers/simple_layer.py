@@ -17,11 +17,14 @@ Implemented arrhythmias (10 priority):
 10. Asystole
 """
 
-from typing import Dict, List, Optional
+from typing import TYPE_CHECKING, Dict, List, Optional
 import numpy as np
 from src.layers.base import BaseLayer
 from src.data.arrhythmia_templates import get_template, ECGTemplate, TEMPLATES
 from src.arrhythmias.types import ArrhythmiaType
+
+if TYPE_CHECKING:
+    from src.arrhythmias.config import ArrhythmiaConfig
 
 
 class SimpleLayer(BaseLayer):
@@ -239,7 +242,7 @@ class SimpleLayer(BaseLayer):
                 self.arrhythmia_type = arr_type
         
         return self.generate(
-            config=MinimalConfig(arrhythmia_type),
+            config=MinimalConfig(arrhythmia_type),  # type: ignore[arg-type]  # duck typing: solo usa .arrhythmia_type
             num_samples=num_samples,
             leads=leads,
             noise_level=noise_level

@@ -2,8 +2,11 @@
 # Cardiac ECG Simulator
 
 **Version:** 0.1.0  
-**Author:** Lankamar  
-**Date:** Diciembre 2024
+**Author:** Marcelo Omar Lancry Kamycki (LANKAMAR)  
+**Date:** Diciembre 2025
+
+> Documento histórico: son los requisitos con los que arrancó el proyecto (v0.1.0). El estado
+> actual está en el README y en la versión 2.0.0 publicada en Zenodo.
 
 ---
 

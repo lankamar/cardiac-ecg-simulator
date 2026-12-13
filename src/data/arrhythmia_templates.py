@@ -129,9 +129,9 @@ class ECGTemplate:
     
     def generate_beat(self, sampling_rate: int = 500, lead: str = 'II') -> np.ndarray:
         """Generate one complete cardiac cycle."""
-        rate = np.mean(self.rate_bpm)
+        rate = float(np.mean(self.rate_bpm))
         if rate <= 0:
-            rate = 60
+            rate = 60.0
         rr_ms = 60000 / rate
         total_samples = int(rr_ms * sampling_rate / 1000)
         beat = np.zeros(total_samples)
@@ -749,7 +749,7 @@ def get_template_stats() -> dict:
 
 def get_templates_by_category() -> Dict[str, List[ECGTemplate]]:
     """Get templates organized by category."""
-    categories = {
+    categories: Dict[str, List[ECGTemplate]] = {
         'supraventricular_brady': [],
         'supraventricular_tachy': [],
         'supraventricular_other': [],

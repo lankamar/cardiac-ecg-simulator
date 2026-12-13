@@ -7,13 +7,14 @@ This module implements the core simulator with 3 overlapping layers:
 - Realistic Layer: Hodgkin-Huxley, seconds of computation
 """
 
-from typing import List, Optional, Union
+from typing import Dict, List, Optional, Type, Union
 from enum import Enum
 import numpy as np
 
 from src.core.ecg_signal import ECGSignal
 from src.arrhythmias import ArrhythmiaType, get_arrhythmia_config
 from src.layers import SimpleLayer, IntermediateLayer, RealisticLayer
+from src.layers.base import BaseLayer
 
 
 class LayerType(Enum):
@@ -69,11 +70,11 @@ class CardiacSimulator:
         self._layer = self._create_layer(layer)
         
         # State
-        self._current_arrhythmia = None
+        self._current_arrhythmia: Optional[ArrhythmiaType] = None
     
-    def _create_layer(self, layer_type: LayerType):
+    def _create_layer(self, layer_type: LayerType) -> BaseLayer:
         """Create the appropriate simulation layer."""
-        layer_map = {
+        layer_map: Dict[LayerType, Type[BaseLayer]] = {
             LayerType.SIMPLE: SimpleLayer,
             LayerType.INTERMEDIATE: IntermediateLayer,
             LayerType.REALISTIC: RealisticLayer,

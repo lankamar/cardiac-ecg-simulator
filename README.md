@@ -7,6 +7,20 @@
 [![Google Scholar](https://img.shields.io/badge/Google_Scholar-ERLQOWcAAAAJ-4285F4?logo=google-scholar&logoColor=white)](https://scholar.google.com/citations?user=ERLQOWcAAAAJ&hl=es)
 [![APA 7th Edition](https://img.shields.io/badge/Standard-APA_7th_Edition-blue.svg)](https://apastyle.apa.org/)
 [![License: MIT](https://img.shields.io/badge/License-MIT-green.svg)](LICENSE)
+[![Demo](https://img.shields.io/badge/Demo-probar_online-10b981)](https://lankamar.github.io/cardiac-ecg-simulator/)
+[![Tests](https://github.com/lankamar/cardiac-ecg-simulator/actions/workflows/tests.yml/badge.svg)](https://github.com/lankamar/cardiac-ecg-simulator/actions/workflows/tests.yml)
+
+> **Probalo ahora, sin instalar nada:** [simulador completo](https://lankamar.github.io/cardiac-ecg-simulator/) · [modo educativo](https://lankamar.github.io/cardiac-ecg-simulator/edu.html)
+
+| Simulador (54 arritmias, 4 derivaciones en pantalla) | Modo educativo (mediciones en cuadros y mecanismo) |
+|---|---|
+| ![Simulador ECG mostrando ritmo sinusal normal en DII](docs/img/demo-simulador.png) | ![Modo educativo con mediciones de PR, QRS y QT en cuadros](docs/img/demo-educativo.png) |
+
+## Qué problema resuelve y para quién
+
+Quien aprende a leer un electrocardiograma en enfermería crítica o en medicina suele hacerlo con tiras estáticas impresas y clases expositivas, un formato con menor retención que la práctica activa (Ardekani et al., 2023; Tubaishat & Tawalbeh, 2015). Este simulador genera en tiempo real los trazados de 54 arritmias y el ritmo sinusal, para que el estudiante practique el reconocimiento dentro de un ciclo de simulación clínica con prebriefing y debriefing, sin exponer a pacientes durante la curva de aprendizaje.
+
+**Destinatarios:** estudiantes y profesionales de enfermería de cuidados críticos, estudiantes de medicina y docentes de simulación clínica.
 
 - **Autor:** Lic. Marcelo Omar Lancry Kamycki
 - **Filiación Institucional:** Hospital de Clínicas «José de San Martín», Universidad de Buenos Aires (UBA) · Centro de Innovación en Tecnología y Pedagogía (CITEP–UBA)
@@ -44,6 +58,8 @@ Ver desarrollo completo en [docs/SIMULACION_PREBRIEFING_DEBRIEFING.md](docs/SIMU
 - **Intermediate Layer** (`src/layers/intermediate_layer.py`): modelos paramétricos (`10–100 ms`).
 - **Realistic Layer** (`src/layers/realistic_layer.py`): ecuaciones iónicas de Hodgkin y Huxley (1952) con compuertas `m, h, n` y canales `Na+`, `K+`, `Leak`.
 
+Demo web local: abrí `web/index.html` o `web/edu.html` en el navegador.
+
 ```bash
 git clone https://github.com/lankamar/cardiac-ecg-simulator.git
 cd cardiac-ecg-simulator
@@ -66,6 +82,39 @@ ecg.plot()
 
 ---
 
+## Decisiones de diseño y por qué
+
+1. **Tres capas fisiológicas en lugar de un solo modelo.** La docencia necesita respuesta inmediata y la investigación necesita rigor iónico, y un único modelo no da las dos cosas. Por eso hay tres capas intercambiables con la misma interfaz (`BaseLayer`): tablas morfológicas (menos de 1 ms), modelos paramétricos (10–100 ms) y ecuaciones de Hodgkin y Huxley (segundos).
+   - *Alternativa descartada:* usar solo Hodgkin y Huxley, demasiado lento para el aula.
+2. **Un registro central de arritmias.** Cada arritmia es un valor del enumerado `ArrhythmiaType`, con sus parámetros en `ARRHYTHMIA_REGISTRY`. Así se agrega una arritmia sin tocar las capas, y las pruebas recorren las 55 entradas automáticamente.
+3. **Demo web separada del motor Python.** La web (`web/`) es HTML y JavaScript estático para que cualquier estudiante la abra desde el navegador sin instalar Python. Esto tiene un costo: la web reimplementa las morfologías en JavaScript y no llama al motor Python. Las dos versiones pueden divergir (ver «Límites»).
+4. **Ciencia del Diseño (DSRM) como método.** El simulador se trata como un artefacto que se diseña, se demuestra y se evalúa (Peffers et al., 2007), no como un producto terminado.
+5. **Licencia MIT y DOI en Zenodo.** Esto permite reutilizarlo en docencia con atribución, y la autoría y la fecha quedan registradas de forma persistente.
+
+## Estado, límites y próximos pasos
+
+- **Pruebas:** 45 pruebas automatizadas que recorren las 55 entradas del registro y las tres capas; integración continua en Python 3.11, 3.12 y 3.13, con verificación de tipos (mypy) y lint (flake8).
+- **Evaluación con estudiantes:** todavía no está documentada en este repositorio. Corresponde a la fase de evaluación del ciclo DSRM y es el próximo paso.
+- **Coherencia web y motor:** la demo web y el motor Python implementan las morfologías por separado. Unificarlas, por ejemplo exportando plantillas desde Python, es una mejora pendiente.
+- **Precisión clínica:** las morfologías son didácticas y no reemplazan trazados reales ni sirven para diagnóstico.
+- **Próximos pasos:** evaluación con estudiantes, unificación de la demo web con el motor Python y visualización 3D del recorrido eléctrico, según la visión de escala del proyecto.
+
+## Cómo se construyó
+
+El código se desarrolló con asistencia de agentes de IA bajo un método propio: primero se especifican el problema y los criterios de aceptación, después se prototipa, y cada salida se revisa y se prueba antes de integrarla. Las decisiones de diseño, el marco pedagógico y la selección de evidencia son del autor. La historia de commits muestra el recorrido: estructura inicial, 10 arritmias prioritarias, las 54 completas, la capa de Hodgkin y Huxley, la interfaz web y la versión académica 2.0.0.
+
+## Historia del proyecto
+
+Este repositorio es la tercera generación de una línea de simuladores que el autor viene desarrollando desde noviembre de 2025:
+
+- [`ecg-simulator`](https://github.com/lankamar/ecg-simulator) (nov. 2025): simulador web de 12 derivaciones para formación de enfermería, con [demo online](https://ecg-simulator2.vercel.app). Incorpora la base teórica de un libro de electrocardiografía, en colaboración con el Lic. Cuence.
+- [`ECG-Simulator-V0-Beta`](https://github.com/lankamar/ECG-Simulator-V0-Beta) (nov. 2025, archivado): versión mobile-first.
+- [`ecg-simulator-v1-archive`](https://github.com/lankamar/ecg-simulator-v1-archive) (archivado): primera versión, conservada como registro del proceso.
+- **`cardiac-ecg-simulator`** (dic. 2025 – hoy): motor científico en Python con tres capas y marco INACSL.
+- Rama derivada: [`shock-room-simulator`](https://github.com/lankamar/shock-room-simulator) (2026), monitor multiparamétrico para escenarios de UTI.
+
+---
+
 ## Cómo citar este trabajo (Norma APA 7.ª Edición)
 
 > Lancry Kamycki, M. O. (2026). *Cardiac ECG Simulator: Arquitectura electrofisiológica en tres capas y marco pedagógico de simulación clínica (Prebriefing, Briefing y Debriefing) para la enseñanza de arritmias* (Version 2.0.0). Zenodo. https://doi.org/10.5281/zenodo.24326145
@@ -84,3 +133,7 @@ ecg.plot()
 - Rudolph, J. W., Simon, R., Dufresne, R. L., & Raemer, D. B. (2006). There’s no such thing as “nonjudgmental” debriefing: A theory and method for debriefing with good judgment. *Simulation in Healthcare*, *1*(1), 49–55. https://doi.org/10.1097/01266021-200600110-00006
 - Tubaishat, A., & Tawalbeh, L. I. (2015). Effect of cardiac arrhythmia simulation on nursing students’ knowledge acquisition and retention. *Western Journal of Nursing Research*, *37*(9), 1160–1174. https://doi.org/10.1177/0193945914545134
 - Viljoen, C. A., Millar, R. S., Manning, K., & Burch, V. C. (2020). Effectiveness of blended learning versus lectures alone on ECG analysis and interpretation by medical students. *BMC Medical Education*, *20*(1), Article 488. https://doi.org/10.1186/s12909-020-02403-y
+
+---
+
+*Investigación de Marcelo, basada en evidencia y a la espera de la revisión de sus pares.*
