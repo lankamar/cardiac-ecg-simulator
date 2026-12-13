@@ -1,6 +1,9 @@
 # 🫀 Roadmap: 54 Arritmias Completas
 
-## Estado Actual: v1.1 (10/54 = 18%)
+## Estado actual: v2.0.0 — 54/54 arritmias implementadas (100 %)
+
+> Documento histórico: registra el plan por fases con el que se llegó a las 54 arritmias
+> (diciembre de 2025). Todas las fases están completas en la versión actual.
 
 ---
 

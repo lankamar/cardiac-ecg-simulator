@@ -18,7 +18,8 @@ class TestSimpleLayer:
     def test_initialization(self, layer):
         """Test layer initializes correctly."""
         assert layer.sampling_rate == 500
-        assert layer._templates is not None
+        assert layer._current_template is None
+        assert layer._beat_cache == {}
     
     def test_generate_returns_signals(self, layer):
         """Test that generate returns signal dictionary."""
@@ -98,14 +99,16 @@ class TestRealisticLayer:
     def test_initialization(self, layer):
         """Test layer initializes correctly."""
         assert layer.sampling_rate == 500
-        assert layer.dt == 1.0 / 500
+        assert layer.dt_hh == 0.1
+        assert layer.hh_model.dt == layer.dt_hh
     
     def test_hodgkin_huxley_constants(self, layer):
         """Test HH constants are defined."""
-        assert layer.g_Na == 120.0
-        assert layer.g_K == 36.0
-        assert layer.E_Na == 50.0
-        assert layer.E_K == -77.0
+        hh = layer.hh_model
+        assert hh.g_Na == 120.0
+        assert hh.g_K == 36.0
+        assert hh.E_Na == 50.0
+        assert hh.E_K == -77.0
     
     def test_generate_produces_output(self, layer):
         """Test that realistic layer produces output."""

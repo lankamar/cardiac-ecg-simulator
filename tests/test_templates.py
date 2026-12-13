@@ -192,6 +192,7 @@ class TestSimpleLayerGeneration:
     
     def test_vf_chaotic_output(self, layer):
         """Test VF produces chaotic output."""
+        np.random.seed(42)  # resultado reproducible: la FV usa ruido aleatorio
         signals = layer.generate_from_type(
             ArrhythmiaType.VENT_VF_COARSE,
             duration_seconds=5,

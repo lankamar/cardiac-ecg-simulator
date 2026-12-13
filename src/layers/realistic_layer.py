@@ -17,11 +17,14 @@ References:
 - Luo & Rudy (1991) - Ventricular model
 """
 
-from typing import Dict, List, Optional, Tuple
+from typing import TYPE_CHECKING, Dict, List, Optional, Tuple
 import numpy as np
 from src.layers.base import BaseLayer
 from src.arrhythmias.types import ArrhythmiaType
-from src.data.arrhythmia_templates import get_template
+from src.data.arrhythmia_templates import get_template, ECGTemplate
+
+if TYPE_CHECKING:
+    from src.arrhythmias.config import ArrhythmiaConfig
 
 
 class HodgkinHuxleyModel:
@@ -296,9 +299,9 @@ class RealisticLayer(BaseLayer):
         hrv: float
     ) -> np.ndarray:
         """Generate train of action potentials based on arrhythmia."""
-        rate = np.mean(template.rate_bpm)
+        rate = float(np.mean(template.rate_bpm))
         if rate <= 0:
-            rate = 60
+            rate = 60.0
         
         cycle_length_ms = 60000 / rate
         n_steps = int(duration_ms / self.dt_hh)
@@ -326,9 +329,9 @@ class RealisticLayer(BaseLayer):
             # Calculate next beat position with HRV
             rr_var = template.rr_variability
             if rr_var > 0:
-                cycle_var = cycle_length_ms * np.random.uniform(-rr_var, rr_var)
+                cycle_var = float(cycle_length_ms * np.random.uniform(-rr_var, rr_var))
             else:
-                cycle_var = 0
+                cycle_var = 0.0
             
             next_cycle = int((cycle_length_ms + cycle_var) / self.dt_hh)
             current_pos += next_cycle

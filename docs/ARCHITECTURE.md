@@ -49,31 +49,29 @@
 
 ```
 src/
-├── __init__.py              # Package exports
+├── __init__.py               # Exportaciones del paquete
+├── cli.py                    # Interfaz de línea de comandos
 ├── core/
-│   ├── simulator.py         # CardiacSimulator (orquestador)
-│   └── ecg_signal.py        # ECGSignal (contenedor)
+│   ├── simulator.py          # CardiacSimulator (orquestador)
+│   └── ecg_signal.py         # ECGSignal (contenedor)
 │
 ├── arrhythmias/
-│   ├── types.py             # ArrhythmiaType Enum (54 tipos)
-│   ├── config.py            # ArrhythmiaConfig (parámetros)
-│   └── registry.py          # ARRHYTHMIA_REGISTRY (lookup)
+│   ├── types.py              # ArrhythmiaType (54 arritmias + ritmo sinusal)
+│   ├── config.py             # ArrhythmiaConfig (parámetros)
+│   └── registry.py           # ARRHYTHMIA_REGISTRY (búsqueda)
 │
-├── layers/
-│   ├── base.py              # BaseLayer (interface)
-│   ├── simple_layer.py      # SimpleLayer (templates)
-│   ├── intermediate_layer.py # IntermediateLayer (parametric)
-│   └── realistic_layer.py   # RealisticLayer (H-H)
+├── data/
+│   └── arrhythmia_templates.py  # ECGTemplate y plantillas de las 54 arritmias
 │
-├── models/
-│   ├── hodgkin_huxley.py    # H-H equations
-│   ├── cell_models.py       # Cardiac cell models
-│   └── tissue.py            # Tissue propagation
-│
-└── utils/
-    ├── math_utils.py        # Gaussian, transforms
-    └── lead_vectors.py      # Einthoven triangle
+└── layers/
+    ├── base.py               # BaseLayer (interfaz común)
+    ├── simple_layer.py       # SimpleLayer (plantillas)
+    ├── intermediate_layer.py # IntermediateLayer (paramétrica)
+    └── realistic_layer.py    # RealisticLayer y HodgkinHuxleyModel (ecuaciones iónicas)
 ```
+
+> Nota: la propagación en tejido y los modelos celulares específicos que figuraban en
+> versiones anteriores de este documento no están implementados; quedan como trabajo futuro.
 
 ---
 

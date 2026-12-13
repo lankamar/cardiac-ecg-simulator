@@ -35,7 +35,7 @@ class ArrhythmiaConfig:
     
     # Intervals (ms)
     pr_interval: Optional[Tuple[float, float]] = None  # (min, max) or None if absent
-    qrs_duration: Tuple[float, float] = (80, 100)  # (min, max)
+    qrs_duration: Optional[Tuple[float, float]] = (80, 100)  # (min, max); None si no hay QRS organizado (p. ej., FV)
     qt_interval: Optional[Tuple[float, float]] = None
     
     # Wave parameters

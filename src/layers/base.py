@@ -5,8 +5,11 @@ Defines the interface that all simulation layers must implement.
 """
 
 from abc import ABC, abstractmethod
-from typing import Dict, List, Any
+from typing import TYPE_CHECKING, Dict, List, Any
 import numpy as np
+
+if TYPE_CHECKING:
+    from src.arrhythmias.config import ArrhythmiaConfig
 
 
 class BaseLayer(ABC):
@@ -24,7 +27,7 @@ class BaseLayer(ABC):
             sampling_rate: ECG sampling rate in Hz
         """
         self.sampling_rate = sampling_rate
-        self._state = {}
+        self._state: Dict[str, Any] = {}
     
     @abstractmethod
     def generate(

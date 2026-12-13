@@ -4,10 +4,13 @@ ECG Signal Data Structure.
 Represents a generated ECG signal with all metadata and utilities.
 """
 
-from typing import List, Dict, Optional
+from typing import TYPE_CHECKING, List, Dict, Optional
 import numpy as np
 import matplotlib.pyplot as plt
 from dataclasses import dataclass
+
+if TYPE_CHECKING:
+    from src.arrhythmias.types import ArrhythmiaType
 
 
 @dataclass
